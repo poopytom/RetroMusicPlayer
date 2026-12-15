@@ -64,8 +64,9 @@ abstract class AbsRecyclerViewFragment<A : RecyclerView.Adapter<*>, LM : Recycle
         setUpRecyclerView()
         setupToolbar()
         binding.shuffleButton.fitsSystemWindows = PreferenceUtil.isFullScreenMode
-        // Add listeners when shuffle is visible
-        if (isShuffleVisible) {
+        // Sidephone fork: the floating shuffle button is hidden on every library tab
+        // (it covers too much of the 2.8" screen). Set SHOW_FLOATING_SHUFFLE to true to bring it back.
+        if (SHOW_FLOATING_SHUFFLE && isShuffleVisible) {
             binding.recyclerView.addOnScrollListener(object : RecyclerView.OnScrollListener() {
                 override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
                     super.onScrolled(recyclerView, dx, dy)
@@ -230,3 +231,5 @@ abstract class AbsRecyclerViewFragment<A : RecyclerView.Adapter<*>, LM : Recycle
         (adapter as? AbsMultiSelectAdapter<*, *>)?.actionMode?.finish()
     }
 }
+
+private const val SHOW_FLOATING_SHUFFLE = false
