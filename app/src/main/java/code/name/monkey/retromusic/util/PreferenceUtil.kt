@@ -623,7 +623,7 @@ object PreferenceUtil {
     var artistGridSize
         get() = sharedPreferences.getInt(
             ARTIST_GRID_SIZE,
-            App.getContext().getIntRes(R.integer.default_grid_columns)
+            App.getContext().getIntRes(R.integer.default_artist_grid_columns)
         )
         set(value) = sharedPreferences.edit {
             putInt(ARTIST_GRID_SIZE, value)
