@@ -35,7 +35,14 @@ android {
             keyPassword = getProperty(signingProperties, "keyPassword")
         }
     } else {
-        signingConfigs.getByName("debug")
+        // Sidephone fork: one fixed key so every GitHub build installs as an update
+        // over the last one (each CI runner would otherwise make a new debug key).
+        signingConfigs.create("sidephone") {
+            storeFile = file("sidephone-debug.keystore")
+            keyAlias = "sidephone"
+            storePassword = "android"
+            keyPassword = "android"
+        }
     }
 
     buildTypes {
@@ -62,6 +69,8 @@ android {
         }
         create("fdroid") {
             dimension = "version"
+            // Sidephone fork: own package name so it installs next to stock Retro Music
+            applicationIdSuffix = ".side"
         }
     }
 
