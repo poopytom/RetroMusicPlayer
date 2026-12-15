@@ -18,4 +18,5 @@
     <string name="app_widget_circle_name">@string/circle</string>
 
     <string name="download_policy">always</string>
+    <string name="deck" translatable="false">Deck</string>
 </resources>

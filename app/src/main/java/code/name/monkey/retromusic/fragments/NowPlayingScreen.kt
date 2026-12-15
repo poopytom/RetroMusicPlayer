@@ -27,6 +27,8 @@ enum class NowPlayingScreen constructor(
 ) {
     // Some Now playing themes look better with particular Album cover theme
 
+    // Sidephone fork: LockDeck-style player, the default
+    Deck(R.string.deck, R.drawable.np_blur, 19, null),
     Adaptive(R.string.adaptive, R.drawable.np_adaptive, 10, AlbumCoverStyle.FullCard),
     Blur(R.string.blur, R.drawable.np_blur, 4, AlbumCoverStyle.Normal),
     BlurCard(R.string.blur_card, R.drawable.np_blur_card, 9, AlbumCoverStyle.Card),

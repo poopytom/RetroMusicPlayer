@@ -118,11 +118,7 @@ class AlbumCoverPagerAdapter(
             savedInstanceState: Bundle?
         ): View? {
             val view = inflater.inflate(getLayoutWithPlayerTheme(), container, false)
-            view.setOnClickListener {
-                if (mainActivity.getBottomSheetBehavior().state == STATE_EXPANDED) {
-                    showLyricsDialog()
-                }
-            }
+            // Sidephone fork: lyrics are removed, so tapping the cover no longer opens a lyrics popup
             return view
         }
 
@@ -149,6 +145,7 @@ class AlbumCoverPagerAdapter(
             return when (PreferenceUtil.nowPlayingScreen) {
                 Card, Fit, Tiny, Classic, Gradient, Full -> R.layout.fragment_album_full_cover
                 Peek -> R.layout.fragment_peek_album_cover
+                Deck -> R.layout.fragment_album_deck_cover
                 else -> {
                     if (PreferenceUtil.isCarouselEffect) {
                         R.layout.fragment_album_carousel_cover

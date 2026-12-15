@@ -138,10 +138,10 @@ import java.io.File
 object PreferenceUtil {
     private val sharedPreferences = PreferenceManager.getDefaultSharedPreferences(App.getContext())
 
+    // Sidephone fork: no "For you" tab; Albums, Songs, Artists, Playlists
     val defaultCategories = listOf(
-        CategoryInfo(CategoryInfo.Category.Home, true),
-        CategoryInfo(CategoryInfo.Category.Songs, true),
         CategoryInfo(CategoryInfo.Category.Albums, true),
+        CategoryInfo(CategoryInfo.Category.Songs, true),
         CategoryInfo(CategoryInfo.Category.Artists, true),
         CategoryInfo(CategoryInfo.Category.Playlists, true),
         CategoryInfo(CategoryInfo.Category.Genres, false),
@@ -159,7 +159,10 @@ object PreferenceUtil {
                 gson.toJson(defaultCategories, collectionType)
             )
             return try {
-                Gson().fromJson(data, collectionType)
+                // Sidephone fork: the "For you" (Home) tab is gone, even from saved tab lists
+                Gson().fromJson<List<CategoryInfo>>(data, collectionType)
+                    .filter { it.category != CategoryInfo.Category.Home }
+                    .ifEmpty { defaultCategories }
             } catch (e: JsonSyntaxException) {
                 e.printStackTrace()
                 return defaultCategories
@@ -674,13 +677,13 @@ object PreferenceUtil {
 
     var nowPlayingScreen: NowPlayingScreen
         get() {
-            val id: Int = sharedPreferences.getInt(NOW_PLAYING_SCREEN_ID, 0)
+            val id: Int = sharedPreferences.getInt(NOW_PLAYING_SCREEN_ID, NowPlayingScreen.Deck.id)
             for (nowPlayingScreen in NowPlayingScreen.values()) {
                 if (nowPlayingScreen.id == id) {
                     return nowPlayingScreen
                 }
             }
-            return NowPlayingScreen.Adaptive
+            return NowPlayingScreen.Deck
         }
         set(value) = sharedPreferences.edit {
             putInt(NOW_PLAYING_SCREEN_ID, value.id)
@@ -796,8 +799,9 @@ object PreferenceUtil {
         get() = sharedPreferences.getBoolean(SCROLL_TO_PLAYING_SONG, true)
 
     var lastTab: Int
+        // Sidephone fork: never reopen the removed "For you" tab
         get() = sharedPreferences
-            .getInt(LAST_USED_TAB, 0)
+            .getInt(LAST_USED_TAB, 0).let { if (it == R.id.action_home) 0 else it }
         set(value) = sharedPreferences.edit { putInt(LAST_USED_TAB, value) }
 
     val isWhiteList: Boolean
