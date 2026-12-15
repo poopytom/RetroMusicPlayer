@@ -21,8 +21,11 @@ android {
         }
 
         applicationId = namespace
-        versionCode = 10703
-        versionName = "7.0.3"
+        // Sidephone fork: GitHub builds set SIDE_BUILD (the run number) so each release
+        // gets a newer version that Obtainium can track, e.g. 7.0.3-side.5
+        val sideBuild = System.getenv("SIDE_BUILD")?.toIntOrNull()
+        versionCode = if (sideBuild != null) 1070300 + sideBuild else 10703
+        versionName = if (sideBuild != null) "7.0.3-side.$sideBuild" else "7.0.3"
 
         buildConfigField("String", "GOOGLE_PLAY_LICENSING_KEY", "\"${getProperty(getProperties("../public.properties"), "GOOGLE_PLAY_LICENSE_KEY")}\"")
     }
@@ -58,7 +61,6 @@ android {
         getByName("debug") {
             signingConfig = theSigningConfig
             applicationIdSuffix = ".debug"
-            versionNameSuffix = " DEBUG"
         }
     }
 
