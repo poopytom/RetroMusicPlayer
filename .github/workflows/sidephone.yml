@@ -21,10 +21,11 @@ jobs:
           distribution: 'zulu'
           java-version: 21
       - uses: gradle/actions/setup-gradle@v4
-      - name: Build F-Droid debug APK
-        run: ./gradlew :app:assembleFdroidDebug
+      # Optimized release build (R8, not debuggable): much smoother than a debug build
+      - name: Build F-Droid release APK
+        run: ./gradlew :app:assembleFdroidRelease
       - name: Rename APK
-        run: cp app/build/outputs/apk/fdroid/debug/*.apk retro-side.apk
+        run: cp app/build/outputs/apk/fdroid/release/*.apk retro-side.apk
       - uses: actions/upload-artifact@v4
         with:
           name: retro-side-apk

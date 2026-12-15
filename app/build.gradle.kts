@@ -50,6 +50,9 @@ android {
 
     buildTypes {
         getByName("release") {
+            // Sidephone fork: keep the package name the first (debug) Retro Side builds used,
+            // so the optimized build updates in place and keeps settings and playlists.
+            applicationIdSuffix = ".debug"
             isShrinkResources = true
             isMinifyEnabled = true
             proguardFiles(
